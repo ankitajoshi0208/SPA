@@ -1,0 +1,51 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+  background-color: gainsboro;
+  
+  border: 2px solid black;
+}
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  background-color: rgba(195, 151, 158, 0.484);
+}
+.box {
+  
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+  margin-top: 1rem;
+   
+
+}
+.btn {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+}
+.plus, .minus {
+  border-radius: 50%;
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.5rem;
+  background-color: grey;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+.counter {
+  font-size: 2rem;
+  margin: 0 1rem;
+color: black;
+}
+
+
+
+
+

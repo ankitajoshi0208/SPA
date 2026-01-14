@@ -1,0 +1,124 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #7782af 0%, #a78ec0 100%);
+  color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  height: 100vh;
+}
+
+.container {
+  height: 100%;
+  display: flex;
+  justify-content: center;   
+  align-items: flex-start;   
+  padding-top: 40px;          
+}
+
+.todo-box {
+  width: 360px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.todo-box h1 {
+  text-align: center;
+  margin: 0 0 20px 0;
+  color: #333;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.btn {
+  background-color: #ea66cb;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #764ba2;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4);
+}
+
+.input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+input {
+  flex: 1;
+  height: 44px;
+  padding: 10px 14px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: 2px solid #e0e0e0;
+  outline: none;
+  color: #333;
+  transition: border-color 0.3s ease;
+}
+
+input:focus {
+  border-color: #667eea;
+}
+
+input::placeholder {
+  color: #999;
+}
+
+button {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: none;
+  background: #667eea;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: #764ba2;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.todo-list {
+  margin: 12px 0 0 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.todo-list li {
+  font-size: 15px;
+  margin: 8px 0;
+  padding: 12px;
+  background: #f5f5f5;
+  border-radius: 8px;
+  color: #333;
+  transition: all 0.3s ease;
+  border-left: 4px solid #667eea;
+}
+
+.todo-list li:hover {
+  background: #ebebeb;
+  transform: translateX(4px);
+}

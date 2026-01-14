@@ -1,0 +1,88 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+}
+
+.light {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  color: #333;
+  width: 100vw;
+  height: 100vh;
+  padding: 40px;
+  transition: all 0.5s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+
+.dark {
+  background: linear-gradient(135deg, #1a1a2e 0%, #0b1221 100%);
+  color: #e0e0e0;
+  width: 100vw;
+  height: 100vh;
+  padding: 40px;
+  transition: all 0.5s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* Container for content */
+.theme-container {
+  text-align: center;
+  max-width: 500px;
+}
+
+.theme-container h1 {
+  font-size: 32px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.theme-container p {
+  font-size: 16px;
+  margin-bottom: 24px;
+  opacity: 0.8;
+}
+
+
+button {
+  padding: 12px 32px;
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.light button {
+  background-color: #2c3e50;
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(44, 62, 80, 0.2);
+}
+
+
+.dark button {
+  background-color: #e0e0e0;
+  color: #1a1a2e;
+  box-shadow: 0 4px 15px rgba(224, 224, 224, 0.2);
+}
+
+
+
+button:active {
+  transform: translateY(0);
+}
