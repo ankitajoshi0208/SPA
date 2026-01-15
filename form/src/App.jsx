@@ -2,72 +2,105 @@ import { useState } from "react";
 import "./App.css";
 
 function App() {
-  const [form, setForm] = useState({
+  const [formData, setFormData] = useState({
     name: "",
-    class: "",
     uid: "",
-    section: "",
-    hobby: "",
+    age: "",
+    phone: "",
+    email: "",
   });
 
-  const [errors, setErrors] = useState({});
-
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-    setErrors({ ...errors, [e.target.name]: "" });
+    const { name, value } = e.target;
+    setFormData({
+      ...formData,
+      [name]: value,
+    });
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const newErrors = {};
-
-    if (!form.name) newErrors.name = "Name required";
-    if (!form.class || isNaN(form.class))
-      newErrors.class = "Class must be a number";
-    if (!form.uid || form.uid.length < 5)
-      newErrors.uid = "UID min 5 characters";
-    if (!form.section || form.section.length !== 1)
-      newErrors.section = "Section is 1 letter";
-    if (!form.hobby) newErrors.hobby = "Hobby required";
-
-    if (Object.keys(newErrors).length === 0) {
-      alert("Form submitted!");
-      console.log(form);
-    } else {
-      setErrors(newErrors);
-    }
+    alert("Form submitted!");
   };
 
   const handleReset = () => {
-    setForm({ name: "", class: "", uid: "", section: "", hobby: "" });
-    setErrors({});
+    setFormData({
+      name: "",
+      uid: "",
+      age: "",
+      phone: "",
+      email: "",
+    });
   };
 
   return (
-    <div className="container">
-      <form onSubmit={handleSubmit} className="form">
-        <h1>Student Form</h1>
+    <div className="app">
+      <div className="form-box">
+        <h1>Simple Form</h1>
 
-        {["name", "class", "uid", "section", "hobby"].map((field) => (
-          <div key={field} className="form-group">
-            <label>{field.charAt(0).toUpperCase() + field.slice(1)}:</label>
+        <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label>Name</label>
             <input
-              type="text"
-              name={field}
-              value={form[field]}
+              name="name"
+              value={formData.name}
               onChange={handleChange}
+              placeholder="Enter your name"
             />
-            {errors[field] && <span className="error">{errors[field]}</span>}
           </div>
-        ))}
+          <br></br>
 
-        <div className="button-group">
-          <button type="submit">Submit</button>
-          <button type="button" onClick={handleReset}>
-            Reset
-          </button>
-        </div>
-      </form>
+          <div className="form-group">
+            <label>UID</label>
+            <input
+              name="uid"
+              value={formData.uid}
+              onChange={handleChange}
+              placeholder="Enter your UID"
+            />
+          </div>
+          <br></br>
+          <div className="form-group">
+            <label>Age</label>
+            <input
+              name="age"
+              type="number"
+              value={formData.age}
+              onChange={handleChange}
+              placeholder="Enter your age"
+            />
+          </div>
+          <br></br>
+          <div className="form-group">
+            <label>Phone Number</label>
+            <input
+              name="phone"
+              type="tel"
+              value={formData.phone}
+              onChange={handleChange}
+              placeholder="Enter your phone number"
+            />
+          </div>
+          <br></br>
+          <div className="form-group">
+            <label>Email</label>
+            <input
+              name="email"
+              type="email"
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="Enter your email"
+            />
+          </div>
+          <br></br>
+          <div style={{ display: "flex", gap: "10px" }}>
+            <button type="submit">Submit</button>
+            <button type="button" className="reset" onClick={handleReset}>
+              Reset
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }
